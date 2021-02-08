@@ -1,0 +1,20 @@
+\providecommand{\abntreprintinfo}[1]{%
+ \citeonline{#1}}
+\setlength{\labelsep}{0pt}\begin{thebibliography}{}
+\providecommand{\abntrefinfo}[3]{}
+\providecommand{\abntbstabout}[1]{}
+\abntbstabout{v-1.9.7 }
+
+\bibitem[Breiman e Shang 2001]{Breiman2001}
+\abntrefinfo{Breiman e Shang}{BREIMAN; SHANG}{2001}
+{BREIMAN, L.; SHANG, N. {Born Again Trees}.
+\emph{Computer Speech and Language}, v.~15, n.~1, p. 75--98, 2001.
+ISSN 1098-6596.}
+
+\bibitem[Vidal, Pacheco e Schiffer 2020]{Vidal2020}
+\abntrefinfo{Vidal, Pacheco e Schiffer}{VIDAL; PACHECO; SCHIFFER}{2020}
+{VIDAL, T.; PACHECO, T.; SCHIFFER, M. {Born-again Tree Ensembles}.
+\emph{arXiv}, n.~D, 2020.
+ISSN 23318422.}
+
+\end{thebibliography}

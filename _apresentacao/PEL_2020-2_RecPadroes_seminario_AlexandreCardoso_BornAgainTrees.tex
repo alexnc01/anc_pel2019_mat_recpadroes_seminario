@@ -1,0 +1,79 @@
+\documentclass[11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[portuguese]{babel}
+\usepackage[alf]{abntex2cite}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{cite}
+\usetheme{Warsaw}
+
+\begin{document}
+	\author{Alexandre N. Cardoso}
+	\title{Born-again Trees}
+	%\subtitle{}
+	%\logo{}
+	\institute{UERJ - FEN - PEL}
+	%\date{}
+	\subject{Seminário construído como parte dos requisitos para a conclusão da matéria "Reconhecimento de Padrões"}
+	%\setbeamercovered{transparent}
+	%\setbeamertemplate{navigation symbols}{}
+
+
+	\begin{frame}[plain]
+		\maketitle
+	\end{frame}
+
+
+\section{Motivação}	
+	
+	
+	\begin{frame}
+		\frametitle{Algoritmos de Aprendizado de Máquina "Explicáveis"}	
+		\begin{itemize}
+			\item Algoritmos de Aprendizado de Máquina têm aplicação crescente em variadas atividades humanas.
+			\item Surge a necessidade de desenvolver métodos que os tornem melhor explicáveis, prevenindo vieses e erros, por questões éticas ou judiciais.
+			\item Frequentemente, acurácia e explicabilidade são objetivos conflitantes.
+		\end{itemize}
+		\vfill
+		\cite{Vidal2020}
+	\end{frame}
+
+
+	\begin{frame}
+		\frametitle{Ideias Gerais}
+			\begin{itemize}
+				\item \underline{Preditores baseados em árvores simples} não detém a acurácia de outras abordagens, como \underline{comitês de preditores em árvore} ou mesmo \underline{redes neurais}, porém são facilmente \underline{explicáveis e auditáveis}.
+				\item Assim, há apelo em buscar representações em árvore para preditores de estrutura mais complexa. 
+				\item Neste contexto, surge a técnica das \textit{Born-Again Trees}.
+			\end{itemize}
+		\vfill		
+		\cite{Breiman2001}
+	\end{frame}	
+
+
+\section{Definição}
+
+
+	\begin{frame}
+		\frametitle{Definição}
+		
+		\textbf{Born-again Trees:}
+			
+		Técnica atinente ao ramo da Inteligência Artificial Explicável, que visa tomar uma solução implementada com a técnica \textit{Random Forests} e gerar, a partir daí, uma árvore única, preservando sua acurácia mas tornando o modelo mais facilmente explicável.	
+		
+	\end{frame}
+
+	
+\section{Referências}
+	
+	\begin{frame}
+		\frametitle{Referências}	
+		\bibliography{citation.bib}	
+	\end{frame}
+	
+
+\end{document}
