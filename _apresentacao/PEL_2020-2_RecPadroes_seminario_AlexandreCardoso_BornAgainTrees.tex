@@ -9,6 +9,7 @@
 \usepackage{amssymb}
 \usepackage{graphicx}
 \usepackage{cite}
+\usepackage{fontawesome}
 \usetheme{Warsaw}
 
 \begin{document}
@@ -47,6 +48,7 @@
 		\frametitle{Ideias Gerais}
 			\begin{itemize}
 				\item \underline{Preditores baseados em árvores simples} não detém a acurácia de outras abordagens, como \underline{comitês de preditores em árvore} ou mesmo \underline{redes neurais}, porém são facilmente \underline{explicáveis e auditáveis}.
+				\item Técnicas como \textit{bagging} e \textit{ADAboosting} podem criar preditores complexos e acurados a partir de outros mais simples, porém sacrificando-se a explicabilidade.
 				\item Assim, há apelo em buscar representações em árvore para preditores de estrutura mais complexa. 
 				\item Neste contexto, surge a técnica de \textit{Born-Again Trees}.
 			\end{itemize}
@@ -66,10 +68,34 @@
 
 
 	\begin{frame}
-		\frametitle{Definição}
+		\frametitle{O Problema}
 		\textbf{Born-again Trees:}	\\				
-		Seja um conjunto de dados de treinamento $T$ tal que $(\{y(n), \textbf{x}(n)\} | n=1,..., N)$, onde $y(n)$ são rótulos associados às $N$ observações em $\textbf{x}(n)$. 
+		Seja um conjunto de dados de treinamento $T$ tal que $(\{y(n), \textbf{x}(n)\} | n=1,..., N)$, onde $y(n)$ são rótulos associados às $N$ observações em $\textbf{x}(n)$. Com $T$, constroi-se um preditor $f(\textbf{x})$. \\
 
+		\vspace{1ex}
+
+		O problema consiste em encontrar uma representação em árvore que melhor emule $f(\textbf{x})$, dada uma distribuição de probabilidade $P$ para o domínio de $\textbf{x}$. \\
+		
+		\vspace{2ex}
+		
+		\faThumbsOUp \hspace{1ex} Um caminho: \underline{manufaturar dados de entrada}.
+
+		\vfill		
+		\cite{Breiman2001}
+	\end{frame}
+
+
+	\begin{frame}
+		\frametitle{Ideias Gerais}
+		\textbf{Manufatura de Dados de Entrada:} \\
+			\begin{enumerate}
+				\item Produzir um conjunto artificial de entradas $\{\textbf{x}_{m}\}$. \\
+				\item Submeter $\{\textbf{x}_{m}\}$ a $f$, obtendo $y_{m}=f(\textbf{x}_{m})$. \\
+				\item A partir de $\{y_{m}, \textbf{x}_{m}\}$, construir um preditor em árvore. \\
+			\end{enumerate}	
+		\vspace{1ex}	
+		Premissa: $\textbf{x}_{m}$ pode ser tão grande quanto se precise.
+		
 		\vfill		
 		\cite{Breiman2001}
 	\end{frame}
