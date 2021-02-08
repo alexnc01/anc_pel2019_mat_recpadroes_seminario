@@ -10,6 +10,7 @@
 \usepackage{graphicx}
 \usepackage{cite}
 \usepackage{fontawesome}
+\usepackage[ruled,vlined,portuguese]{algorithm2e}
 \usetheme{Warsaw}
 
 \begin{document}
@@ -57,7 +58,7 @@
 	\end{frame}	
 
 
-\section{Definição}
+\section{Ideias Gerais}
 
 
 	\begin{frame}
@@ -70,7 +71,7 @@
 	\begin{frame}
 		\frametitle{O Problema}
 		\textbf{Born-again Trees:}	\\				
-		Seja um conjunto de dados de treinamento $T$ tal que $(\{y(n), \textbf{x}(n)\} | n=1,..., N)$, onde $y(n)$ são rótulos associados às $N$ observações em $\textbf{x}(n)$. Com $T$, constroi-se um preditor $f(\textbf{x})$. \\
+		Seja um conjunto de dados de treinamento $T$ tal que $(\{y(n), \textbf{x}(n)\} | n=1,..., N)$, onde $y(n)$ são rótulos associados às $N$ observações em $\textbf{x}(n)$, vetores multidimensionais de entrada. Com $T$, constroi-se um preditor $f(\textbf{x})$. \\
 
 		\vspace{1ex}
 
@@ -78,7 +79,7 @@
 		
 		\vspace{2ex}
 		
-		\faThumbsOUp \hspace{1ex} Um caminho: \underline{manufaturar dados de entrada}.
+		\faThumbsOUp \hspace{1ex} Um caminho: \underline{manufaturar dados de entrada} para $f$ e usar suas respostas na construção de um novo preditor.
 
 		\vfill		
 		\cite{Breiman2001}
@@ -100,7 +101,79 @@
 		\cite{Breiman2001}
 	\end{frame}
 
+	\begin{frame}
+		\frametitle{Ideias Gerais}
+		\textbf{Manufatura de Dados de Entrada: duas questões} \\
+		\begin{itemize}
+			\item É necessário que $\{\textbf{x}_{m}\}$, a despeito de seu tamanho, advenha da mesma distribuição de probabilidade que $\{\textbf{x}(n)\}$.
+			\item É necessário levar em consideração que $\{\textbf{x}_{m}\}$ provavelmente conterá várias vezes mais observações que $\{\textbf{x}(n)\}$ e, para que o erro possa ser compatível com o de $f$, pode ser necessário deixar esta Árvore crescer bastante, o que contraria a premissa da simplicidade.
+		\end{itemize}	
+	
+		\vspace{2ex}	
+		Alternativa: \\
+		Comitê de \textit{Born-again Trees} \cite{Vidal2020}.
+	\end{frame}
 
+
+	\begin{frame}
+		\frametitle{Ideias Gerais}
+			\begin{algorithm}[H]
+				\SetAlgoLined
+				\KwResult{$\{\textbf{x}_{m}\}$ Construído}
+				Fazer $\textbf{x} = (x(1), x(2), ..., x(m))$\;
+				Escolher um limiar $p_{alt}$ em $[0, 1]$\;
+				\For{$i = 1..m$}{
+					Sortear um exemplar de $\{\textbf{x}(n)\}$\;
+					Sortear $r$ em [0..1]\;
+					\eIf{$r > p_{alt}$}{
+						$\textbf{x}_{m} := x(i,n)$\;
+					}{
+						Sorteia um dos $n$ de $N$ valores de $\{x(i,j) |  j=1 ... N\}$
+						$\textbf{x}_{m}(i) := x(i,n)$\;
+					}
+				}
+				\caption{Construindo $\{\textbf{x}_{m}\}$. 	}
+			\end{algorithm}
+	\end{frame}
+
+
+	\begin{frame}
+		\frametitle{Ideias Gerais}
+		\textbf{Passos Seguintes} \\
+		\begin{enumerate}
+			\item Definir a Árvore de Decisão baseada em $\{y_{m}, \textbf{x}_{m}\}$
+			\item Avaliação de Sub-árvores em função de custo x acurácia (Poda)
+			\item Validação do novo preditor em dados de teste.
+		\end{enumerate}
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Ideias Gerais}
+		\textbf{Born-again trees Ensembles}: \\
+		A construção de preditores em árvore "simplificados" a partir de comitês de Árvores de Decisão (ex.: \textit{Random Forest})), emersos com o apoio de técnicas como \textit{bagging} e \textit{boosting}, procurando não sacrificar a sua acurácia em detrimento do aumento de explicabilidade.
+	\end{frame}
+	
+	
+	
+	\begin{frame}	
+		\begin{figure}
+			\centering
+			\includegraphics[width=1.0\linewidth]{./figuras/arvoresExemplos.png}
+			\caption[Comitê, Born-again Tree e Poda]{Comitê, Born-again Tree e Poda \cite{Vidal2020}}
+			\label{fig:arvoresexamplos}
+		\end{figure}
+	\end{frame}
+
+	\begin{frame}	
+		\begin{figure}
+			\centering
+			\includegraphics[width=1.0\linewidth]{./figuras/arvoresConstrucaoExemplos.png}
+			\caption[Born-again Tree, construção]{Born-again Tree, construção \cite{Vidal2020}}
+			\label{fig:batconstrucao}
+		\end{figure}
+	\end{frame}	
+				
+	
 	
 \section{Referências}
 	
